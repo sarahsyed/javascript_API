@@ -1,9 +1,13 @@
 const randomFolks = document.querySelector(".random-peeps");
+const divUsers = document.querySelector(".num-users");
+const selectUserNumber = document.querySelector("#users")
+const heading = document.querySelector("h1")
 
-const getData = async function(){
-    const usersRequest = await fetch("https://randomuser.me/api?results=5");
+//Exercise 1
+const getData = async function(numUsers){
+    const usersRequest = await fetch(`https://randomuser.me/api?results=${numUsers}`);
+    //console.log(numUsers);
     const data = await usersRequest.json();
-    //console.log(data);
     const userResults = data.results;
     //console.log(userResults);
     displayUsers(userResults);
@@ -23,6 +27,11 @@ const displayUsers = function(userResults){
         <img src=${imageUrl} alt="User avatar" />`;
         randomFolks.append(userDiv);
     }
- 
-}
-
+ }
+//Exercise 2
+divUsers.classList.remove("hide");
+selectUserNumber.addEventListener("change", function(e){
+   const numUsers = e.target.value;
+   console.log(numUsers);    
+   getData(numUsers);
+})
